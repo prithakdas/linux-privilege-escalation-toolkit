@@ -1,0 +1,374 @@
+{
+  "bash": {
+    "risk": "CRITICAL",
+    "description": "Can be used to spawn a root shell if SUID is set"
+  },
+  "sh": {
+    "risk": "CRITICAL",
+    "description": "Can be used to spawn a root shell if SUID is set"
+  },
+  "dash": {
+    "risk": "CRITICAL",
+    "description": "Can be used to spawn a root shell if SUID is set"
+  },
+  "zsh": {
+    "risk": "CRITICAL",
+    "description": "Can be used to spawn a root shell if SUID is set"
+  },
+  "python": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: python -c 'import os; os.execl(\"/bin/sh\", \"sh\", \"-p\")'"
+  },
+  "python3": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: python3 -c 'import os; os.execl(\"/bin/sh\", \"sh\", \"-p\")'"
+  },
+  "perl": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: perl -e 'exec \"/bin/sh\";'"
+  },
+  "ruby": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: ruby -e 'exec \"/bin/sh\"'"
+  },
+  "php": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: php -r 'system(\"/bin/sh\");'"
+  },
+  "find": {
+    "risk": "CRITICAL",
+    "description": "Can execute commands: find . -exec /bin/sh -p \\; -quit"
+  },
+  "vim": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: vim -c ':!/bin/sh'"
+  },
+  "vi": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: vi then :!/bin/sh"
+  },
+  "nmap": {
+    "risk": "CRITICAL",
+    "description": "Older versions: nmap --interactive then !sh"
+  },
+  "awk": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: awk 'BEGIN {system(\"/bin/sh\")}'"
+  },
+  "env": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: env /bin/sh -p"
+  },
+  "tee": {
+    "risk": "HIGH",
+    "description": "Can overwrite arbitrary files including /etc/sudoers"
+  },
+  "cp": {
+    "risk": "HIGH",
+    "description": "Can overwrite sensitive files like /etc/passwd"
+  },
+  "mv": {
+    "risk": "HIGH",
+    "description": "Can replace sensitive files"
+  },
+  "less": {
+    "risk": "HIGH",
+    "description": "Can spawn shell: less then !/bin/sh"
+  },
+  "more": {
+    "risk": "HIGH",
+    "description": "Can spawn shell: more then !/bin/sh"
+  },
+  "man": {
+    "risk": "HIGH",
+    "description": "Can spawn shell via less/more pager: !/bin/sh"
+  },
+  "curl": {
+    "risk": "HIGH",
+    "description": "Can write files to arbitrary paths with -o flag"
+  },
+  "wget": {
+    "risk": "HIGH",
+    "description": "Can write files to arbitrary paths"
+  },
+  "tar": {
+    "risk": "HIGH",
+    "description": "Can extract files to arbitrary paths or execute commands with --checkpoint"
+  },
+  "zip": {
+    "risk": "HIGH",
+    "description": "Can execute commands: zip /tmp/x.zip /tmp/x -T --unzip-command='sh -c /bin/sh'"
+  },
+  "unzip": {
+    "risk": "MEDIUM",
+    "description": "Can extract files to arbitrary paths"
+  },
+  "pkexec": {
+    "risk": "CRITICAL",
+    "description": "CVE-2021-4034 (PwnKit) - known privilege escalation exploit"
+  },
+  "mount": {
+    "risk": "MEDIUM",
+    "description": "Can be abused depending on configuration to mount and access filesystems"
+  },
+  "umount": {
+    "risk": "LOW",
+    "description": "Can unmount filesystems, potential for DoS"
+  },
+  "sudo": {
+    "risk": "LOW",
+    "description": "Expected administrative binary; review sudoers rules"
+  },
+  "su": {
+    "risk": "LOW",
+    "description": "Expected authentication utility"
+  },
+  "passwd": {
+    "risk": "LOW",
+    "description": "Password management utility; expected SUID"
+  },
+  "chsh": {
+    "risk": "LOW",
+    "description": "Shell management utility; expected SUID"
+  },
+  "chfn": {
+    "risk": "LOW",
+    "description": "User information utility; expected SUID"
+  },
+  "gpasswd": {
+    "risk": "LOW",
+    "description": "Group administration utility; expected SUID"
+  },
+  "newgrp": {
+    "risk": "LOW",
+    "description": "Group switching utility; expected SUID"
+  },
+  "fusermount": {
+    "risk": "MEDIUM",
+    "description": "Filesystem mounting utility; can be abused with FUSE"
+  },
+  "fusermount3": {
+    "risk": "MEDIUM",
+    "description": "Filesystem mounting utility; can be abused with FUSE"
+  },
+  "ntfs-3g": {
+    "risk": "MEDIUM",
+    "description": "NTFS filesystem driver; can mount arbitrary images"
+  },
+  "node": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: node -e 'require(\"child_process\").spawn(\"/bin/sh\",[\"-p\"],{stdio:[0,1,2]})'"
+  },
+  "lua": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: lua -e 'os.execute(\"/bin/sh\")'"
+  },
+  "cat": {
+    "risk": "HIGH",
+    "description": "Can read arbitrary files including /etc/shadow"
+  },
+  "head": {
+    "risk": "MEDIUM",
+    "description": "Can read beginning of arbitrary files"
+  },
+  "tail": {
+    "risk": "MEDIUM",
+    "description": "Can read end of arbitrary files"
+  },
+  "xxd": {
+    "risk": "HIGH",
+    "description": "Can read/write arbitrary files in hex format"
+  },
+  "base64": {
+    "risk": "HIGH",
+    "description": "Can read arbitrary files: base64 /etc/shadow | base64 -d"
+  },
+  "dd": {
+    "risk": "HIGH",
+    "description": "Can read/write arbitrary files and devices"
+  },
+  "screen": {
+    "risk": "CRITICAL",
+    "description": "Older versions have known SUID exploits for root shell"
+  },
+  "tmux": {
+    "risk": "HIGH",
+    "description": "Can be used to hijack or create privileged sessions"
+  },
+  "journalctl": {
+    "risk": "HIGH",
+    "description": "Can spawn shell via pager: !/bin/sh"
+  },
+  "systemctl": {
+    "risk": "CRITICAL",
+    "description": "Can create and start a service to execute arbitrary commands as root"
+  },
+  "crontab": {
+    "risk": "HIGH",
+    "description": "Can schedule commands for execution"
+  },
+  "at": {
+    "risk": "HIGH",
+    "description": "Can schedule one-time command execution"
+  },
+  "make": {
+    "risk": "CRITICAL",
+    "description": "Can execute arbitrary commands: make -s --eval=$'x:\\n\\t-'\"/bin/sh -p\""
+  },
+  "gcc": {
+    "risk": "CRITICAL",
+    "description": "Can compile and execute arbitrary code"
+  },
+  "git": {
+    "risk": "HIGH",
+    "description": "Can execute commands via hooks or -exec flags"
+  },
+  "strace": {
+    "risk": "HIGH",
+    "description": "Can trace and interact with privileged processes"
+  },
+  "gdb": {
+    "risk": "CRITICAL",
+    "description": "Can attach to processes or execute shell commands"
+  },
+  "socat": {
+    "risk": "CRITICAL",
+    "description": "Can create reverse shells or forward privileged sockets"
+  },
+  "nc": {
+    "risk": "HIGH",
+    "description": "Netcat - can be used for reverse shells"
+  },
+  "netcat": {
+    "risk": "HIGH",
+    "description": "Can be used for reverse shells"
+  },
+  "ncat": {
+    "risk": "HIGH",
+    "description": "Nmap's netcat - can be used for reverse shells"
+  },
+  "rsync": {
+    "risk": "HIGH",
+    "description": "Can write files to arbitrary paths including sensitive ones"
+  },
+  "scp": {
+    "risk": "HIGH",
+    "description": "Can transfer files with elevated privileges"
+  },
+  "ssh": {
+    "risk": "MEDIUM",
+    "description": "Can be used to tunnel or proxy privileged connections"
+  },
+  "ftp": {
+    "risk": "MEDIUM",
+    "description": "Can transfer files with elevated privileges"
+  },
+  "xargs": {
+    "risk": "HIGH",
+    "description": "Can execute arbitrary commands with elevated privileges"
+  },
+  "watch": {
+    "risk": "HIGH",
+    "description": "Can repeatedly execute arbitrary commands with elevated privileges"
+  },
+  "ed": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: ed then !/bin/sh"
+  },
+  "nano": {
+    "risk": "HIGH",
+    "description": "Can edit arbitrary files; can spawn shell with Ctrl+R Ctrl+X"
+  },
+  "pico": {
+    "risk": "HIGH",
+    "description": "Can edit arbitrary files and spawn shell"
+  },
+  "emacs": {
+    "risk": "CRITICAL",
+    "description": "Can execute arbitrary code: emacs --eval '(shell)'"
+  },
+  "cpan": {
+    "risk": "CRITICAL",
+    "description": "Can spawn shell: cpan then ! system(\"/bin/sh\")"
+  },
+  "pip": {
+    "risk": "CRITICAL",
+    "description": "Can install and execute arbitrary Python code"
+  },
+  "pip3": {
+    "risk": "CRITICAL",
+    "description": "Can install and execute arbitrary Python code"
+  },
+  "docker": {
+    "risk": "CRITICAL",
+    "description": "Container escape: docker run -v /:/mnt alpine chroot /mnt sh"
+  },
+  "kubectl": {
+    "risk": "CRITICAL",
+    "description": "Can create privileged pods or exec into containers as root"
+  },
+  "chmod": {
+    "risk": "HIGH",
+    "description": "Can change permissions on arbitrary files"
+  },
+  "chown": {
+    "risk": "HIGH",
+    "description": "Can change ownership of arbitrary files"
+  },
+  "newuidmap": {
+    "risk": "MEDIUM",
+    "description": "User namespace mapping utility; can assist container escapes"
+  },
+  "newgidmap": {
+    "risk": "MEDIUM",
+    "description": "Group namespace mapping utility; can assist container escapes"
+  },
+  "write": {
+    "risk": "MEDIUM",
+    "description": "Can send messages to other users' terminals"
+  },
+  "wall": {
+    "risk": "LOW",
+    "description": "Broadcasts messages to all logged-in users"
+  },
+  "ping": {
+    "risk": "LOW",
+    "description": "ICMP utility; expected SUID on many systems"
+  },
+  "ping6": {
+    "risk": "LOW",
+    "description": "IPv6 ICMP utility; expected SUID on many systems"
+  },
+  "traceroute": {
+    "risk": "LOW",
+    "description": "Network tracing utility; expected SUID"
+  },
+  "traceroute6": {
+    "risk": "LOW",
+    "description": "IPv6 network tracing utility; expected SUID"
+  },
+  "arping": {
+    "risk": "LOW",
+    "description": "ARP ping utility; expected SUID"
+  },
+  "pppd": {
+    "risk": "MEDIUM",
+    "description": "PPP daemon; has had historical privilege escalation vulnerabilities"
+  },
+  "at": {
+    "risk": "HIGH",
+    "description": "Job scheduler; can execute commands at a later time with current privileges"
+  },
+  "csh": {
+    "risk": "CRITICAL",
+    "description": "C shell; can be used to spawn privileged shell"
+  },
+  "tcsh": {
+    "risk": "CRITICAL",
+    "description": "TC shell; can be used to spawn privileged shell"
+  },
+  "ksh": {
+    "risk": "CRITICAL",
+    "description": "Korn shell; can be used to spawn privileged shell"
+  }
+}
